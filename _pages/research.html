@@ -1,0 +1,31 @@
+---
+layout: archive
+title: "Research"
+permalink: /research/
+author_profile: true
+---
+
+<style>
+  .research-row { display: flex; gap: 1.5em; align-items: center; }
+  .research-row p:last-child { margin-bottom: 0; }
+  .research-row img { width: 40%; flex-shrink: 0; }
+  .research-refs { font-size: 0.8em; }
+  @media (max-width: 600px) {
+    .research-row { flex-direction: column; }
+    .research-row img { width: 100%; }
+  }
+  </style>
+  
+  {% assign items = site.research | sort: "order" %}
+  {% for item in items %}
+    <h2>{{ item.title }}</h2>
+    <div class="research-row">
+      {% if item.image %}<img src="{{ item.image | relative_url }}" alt="{{ item.title }}">{% endif %}
+      <div>{{ item.content }}</div>
+    </div>
+    {% if item.references %}
+    <ol class="research-refs">
+      {% for ref in item.references %}<li>{{ ref | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}
+    </ol>
+    {% endif %}
+  {% endfor %}
